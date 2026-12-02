@@ -1,10 +1,44 @@
 {
   "hero": {
     "greeting": "Hey, I'm Kauê.",
-    "title": "Full Stack Developer",
-    "subtitle": "I build SaaS products from zero to production — backend, frontend, and everything in between.",
-    "cta_work": "See my work",
-    "cta_products": "My products"
+    "title_line1": "From the port",
+    "title_line2": "to production",
+    "subtitle": "Full-stack engineer (Java · Spring Boot · Next.js · TypeScript) with 15+ years inside maritime and rail logistics at CMA CGM Group. I build the software operations teams actually need — and ship it to production.",
+    "cta_work": "See case studies",
+    "cta_cv": "Download CV",
+    "stat_years": "years in logistics operations",
+    "stat_projects": "SaaS projects built end-to-end",
+    "stat_remote": "open to remote roles · EU & North America"
+  },
+  "featured": {
+    "eyebrow": "Featured work",
+    "title": "Built for real operations",
+    "subtitle": "Each case study covers the problem, the architecture decisions and the hard parts.",
+    "all": "All projects",
+    "view": "view case →"
+  },
+  "background": {
+    "eyebrow": "Background",
+    "title": "Logistics first. Code second. Both now.",
+    "logistics_when": "15+ years",
+    "logistics_title": "Maritime & rail logistics",
+    "logistics_desc": "Multimodal operations, most recently at Mercosul Line (CMA CGM Group). I know freight from the inside — the spreadsheets, the email chains, the edge cases nobody documents.",
+    "degree_when": "Degree",
+    "degree_title": "Systems Analysis & Development",
+    "degree_desc": "Formal CS foundation on top of years of self-taught Java and JavaScript.",
+    "now_when": "Now",
+    "now_title": "Building SaaS end-to-end",
+    "now_desc": "Spring Boot APIs, Next.js frontends, PostgreSQL, CI/CD and deploy — solo, from schema design to production, some running with real clients."
+  },
+  "paths": {
+    "recruiters_eyebrow": "For recruiters",
+    "recruiters_title": "Tech portfolio & case studies",
+    "recruiters_desc": "Architecture decisions, trade-offs and real code. Six SaaS projects with full-stack ownership.",
+    "recruiters_cta": "View portfolio →",
+    "clients_eyebrow": "For clients",
+    "clients_title": "SaaS products & services",
+    "clients_desc": "Ready-to-use products for operations, logistics, education and automation. Direct contact, no lengthy sales process.",
+    "clients_cta": "Browse products →"
   },
   "nav": {
     "work": "Work",

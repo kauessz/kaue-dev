@@ -3,16 +3,49 @@
 import Link from 'next/link'
 import Footer from '../components/Footer'
 import Nav from '../components/Nav'
+import ProjectCard from '../components/ProjectCard'
+import Reveal from '../components/Reveal'
+import { getProjectData, projects, type ProjectData } from '../data/projects'
 import { useLocale } from '../lib/i18n'
 
-const STACK = [
-  'Next.js', 'React', 'TypeScript', 'Java 21', 'Spring Boot',
-  'PostgreSQL', 'Docker', 'Supabase', 'Neon', 'Railway',
-  'Vercel', 'n8n', 'Redis', 'RabbitMQ',
-]
+const CORE_STACK = ['Java 21', 'Spring Boot', 'TypeScript', 'Next.js', 'PostgreSQL', 'Docker']
+
+const FEATURED_SLUGS = ['freightflow', 'jersey-control', 'racquet-arena']
+
+const featured = FEATURED_SLUGS.map((slug) => getProjectData(slug)).filter(
+  (p): p is ProjectData => Boolean(p),
+)
+
+const WHATSAPP_URL =
+  'https://wa.me/5513988026188?text=Ol%C3%A1%2C+Kau%C3%AA%21+Quero+saber+mais+sobre+seus+produtos.'
 
 export default function Home() {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
+  const cvFile = locale === 'pt' ? 'CV-Kaue-Lima-PT.pdf' : 'CV-Kaue-Lima-EN.pdf'
+
+  const stats = [
+    { value: '15+', label: t('hero.stat_years') },
+    { value: String(projects.length), label: t('hero.stat_projects') },
+    { value: 'UTC−3', label: t('hero.stat_remote') },
+  ]
+
+  const timeline = [
+    {
+      when: t('background.logistics_when'),
+      title: t('background.logistics_title'),
+      desc: t('background.logistics_desc'),
+    },
+    {
+      when: t('background.degree_when'),
+      title: t('background.degree_title'),
+      desc: t('background.degree_desc'),
+    },
+    {
+      when: t('background.now_when'),
+      title: t('background.now_title'),
+      desc: t('background.now_desc'),
+    },
+  ]
 
   return (
     <div className="page-shell">
@@ -26,8 +59,9 @@ export default function Home() {
               <p className="hero-greeting">{t('hero.greeting')}</p>
 
               <h1 className="hero-title">
-                {t('hero.title')}
-                <span className="hero-title-accent">.</span>
+                {t('hero.title_line1')}
+                <br />
+                <span className="hero-title-accent">{t('hero.title_line2')}.</span>
               </h1>
 
               <p className="hero-body">{t('hero.subtitle')}</p>
@@ -36,10 +70,19 @@ export default function Home() {
                 <Link href="/work" className="btn btn-accent">
                   {t('hero.cta_work')} →
                 </Link>
-                <Link href="/products" className="btn btn-ghost">
-                  {t('hero.cta_products')}
-                </Link>
+                <a href={`/CV/${cvFile}`} download={cvFile} className="btn btn-ghost">
+                  ↓ {t('hero.cta_cv')}
+                </a>
               </div>
+
+              <dl className="hero-stats">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="hero-stat">
+                    <dt>{stat.value}</dt>
+                    <dd>{stat.label}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             <div className="hero-image-wrap">
@@ -51,22 +94,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── STACK STRIP ── */}
+        {/* ── CORE STACK ── */}
         <div className="container">
           <div className="stack-strip">
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.7rem',
-                color: 'var(--color-muted)',
-                marginRight: '0.5rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-              }}
-            >
-              Stack
-            </span>
-            {STACK.map((tech) => (
+            <span className="stack-strip-label">Core stack</span>
+            {CORE_STACK.map((tech) => (
               <span key={tech} className="stack-tag">
                 {tech}
               </span>
@@ -74,103 +106,117 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ── SPLIT SECTION ── */}
+        {/* ── FEATURED WORK ── */}
         <section className="section">
           <div className="container">
-            <div className="split-grid">
-              {/* For recruiters */}
-              <div className="panel panel-accent">
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.7rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    color: 'var(--color-accent)',
-                    marginBottom: '1rem',
-                  }}
-                >
-                  For recruiters
+            <Reveal>
+              <div className="home-section-head">
+                <div>
+                  <p className="section-eyebrow">{t('featured.eyebrow')}</p>
+                  <h2 className="home-section-title">{t('featured.title')}</h2>
+                  <p className="home-section-sub">{t('featured.subtitle')}</p>
                 </div>
-                <h2
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-                    fontWeight: 800,
-                    letterSpacing: '-0.03em',
-                    marginBottom: '0.75rem',
-                  }}
-                >
-                  Tech portfolio & case studies
-                </h2>
-                <p style={{ color: 'var(--color-muted)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                  Real products, real decisions, real code. Six SaaS projects with full-stack ownership — from architecture to deploy.
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
-                  {['GitHub', 'Case Studies', 'Stack Detail'].map((item) => (
-                    <span key={item} className="chip">{item}</span>
-                  ))}
-                  <a
-                    href="/cv/CV-Kaue-Lima-EN.pdf"
-                    download="CV-Kaue-Lima-EN.pdf"
-                    className="chip"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    ↓ CV Download
-                  </a>
-                </div>
-                <Link href="/work" className="btn btn-accent">
-                  View portfolio →
+                <Link href="/work" className="btn btn-ghost">
+                  {t('featured.all')} ({projects.length}) →
                 </Link>
               </div>
+            </Reveal>
 
-              {/* For clients */}
-              <div className="panel">
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.7rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
-                    color: 'var(--color-muted)',
-                    marginBottom: '1rem',
-                  }}
-                >
-                  For clients
+            <div className="featured-grid">
+              {featured.map((project, i) => (
+                <Reveal key={project.slug} delay={i * 0.08}>
+                  <ProjectCard
+                    slug={project.slug}
+                    title={project.title}
+                    description={project.tagline}
+                    type={project.type}
+                    stack={project.stack.flatMap((g) => g.items).slice(0, 4)}
+                    url={project.liveUrl}
+                    status={project.status}
+                    screenshotSrc={project.screenshots[0]}
+                    ctaLabel={t('featured.view')}
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── BACKGROUND ── */}
+        <section className="section section-bordered">
+          <div className="container">
+            <Reveal>
+              <p className="section-eyebrow">{t('background.eyebrow')}</p>
+              <h2 className="home-section-title">{t('background.title')}</h2>
+            </Reveal>
+
+            <ol className="timeline">
+              {timeline.map((item, i) => (
+                <li key={item.title}>
+                  <Reveal delay={i * 0.08} className="timeline-item">
+                    <span className="timeline-when">{item.when}</span>
+                    <h3 className="timeline-title">{item.title}</h3>
+                    <p className="timeline-desc">{item.desc}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── TWO PATHS ── */}
+        <section className="section section-bordered">
+          <div className="container">
+            <div className="split-grid">
+              <Reveal className="panel panel-accent">
+                <div className="panel-eyebrow panel-eyebrow-accent">
+                  {t('paths.recruiters_eyebrow')}
                 </div>
-                <h2
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-                    fontWeight: 800,
-                    letterSpacing: '-0.03em',
-                    marginBottom: '0.75rem',
-                  }}
-                >
-                  SaaS products & services
-                </h2>
-                <p style={{ color: 'var(--color-muted)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                  Ready-to-use products for operations, logistics, education, and automation. Direct contact, no lengthy sales process.
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
-                  {['Jersey Control', 'Racquet Arena', 'EnglishAI', 'PulsOps'].map((item) => (
-                    <span key={item} className="chip">{item}</span>
-                  ))}
-                </div>
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <Link href="/products" className="btn btn-ghost">
-                    Browse products →
+                <h2 className="panel-title">{t('paths.recruiters_title')}</h2>
+                <p className="panel-desc">{t('paths.recruiters_desc')}</p>
+                <div className="panel-actions">
+                  <Link href="/work" className="btn btn-accent">
+                    {t('paths.recruiters_cta')}
                   </Link>
                   <a
-                    href="https://wa.me/5513988026188?text=Ol%C3%A1%2C+Kau%C3%AA%21+Quero+saber+mais+sobre+seus+produtos."
+                    href="https://github.com/kauessz"
                     target="_blank"
                     rel="noreferrer"
-                    className="btn btn-wha"
+                    className="btn btn-ghost"
                   >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/kaue-lima01"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-ghost"
+                  >
+                    LinkedIn ↗
+                  </a>
+                </div>
+              </Reveal>
+
+              <Reveal className="panel" delay={0.08}>
+                <div className="panel-eyebrow">{t('paths.clients_eyebrow')}</div>
+                <h2 className="panel-title">{t('paths.clients_title')}</h2>
+                <p className="panel-desc">{t('paths.clients_desc')}</p>
+                <div className="chip-list" style={{ marginBottom: '1.5rem' }}>
+                  {['Jersey Control', 'Racquet Arena', 'EnglishAI', 'PulsOps'].map((item) => (
+                    <span key={item} className="chip">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+                <div className="panel-actions">
+                  <Link href="/products" className="btn btn-ghost">
+                    {t('paths.clients_cta')}
+                  </Link>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn btn-wha">
                     WhatsApp
                   </a>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>

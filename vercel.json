@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/freightflow", "destination": "/products/freightflow/", "permanent": true },
+    { "source": "/freightflow/", "destination": "/products/freightflow/", "permanent": true },
+    { "source": "/condohub", "destination": "/products/condohub/", "permanent": true },
+    { "source": "/condohub/", "destination": "/products/condohub/", "permanent": true }
+  ]
+}

@@ -14,7 +14,7 @@ export default function Footer() {
         <ul className="footer-links">
           <li><a href="mailto:ssz.kaue@gmail.com">Email</a></li>
           <li>
-            <a href="www.linkedin.com/in/kaue-lima01" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/kaue-lima01" target="_blank" rel="noreferrer">
               LinkedIn
             </a>
           </li>

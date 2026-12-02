@@ -77,7 +77,7 @@ const PRODUCTS = [
       'Cargo event processing via RabbitMQ',
     ],
     url: null,
-    internalPath: '/freightflow',
+    internalPath: '/products/freightflow',
   },
   {
     id: 'condohub',
@@ -92,7 +92,7 @@ const PRODUCTS = [
       'Full audit trail on every action',
     ],
     url: null,
-    internalPath: '/condohub',
+    internalPath: '/products/condohub',
   },
 ]
 

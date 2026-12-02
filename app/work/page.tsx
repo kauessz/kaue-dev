@@ -101,6 +101,7 @@ export default function WorkPage() {
                   stack={project.stack.flatMap((g) => g.items).slice(0, 5)}
                   url={project.liveUrl}
                   status={project.status}
+                  screenshotSrc={project.screenshots[0]}
                 />
               ))}
             </div>
@@ -119,7 +120,7 @@ export default function WorkPage() {
               <div>
                 <div className="about-name">Kauê Lima</div>
                 <p className="about-bio">
-                  Senior developer with 15+ years of logistics operations at CMA CGM Group.
+                  Full-stack engineer with 15+ years in maritime and rail logistics, most recently at Mercosul Line (CMA CGM Group).
                   I ship full-stack products solo — from database schema to production deploy.
                   Currently open to remote roles in Europe and North America.
                 </p>

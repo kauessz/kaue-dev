@@ -32,9 +32,9 @@ export interface ProjectData {
 }
 
 export const projects: ProjectData[] = [
-  racquetArena,
-  jerseyControl,
   freightflow,
+  jerseyControl,
+  racquetArena,
   condohub,
   englishAI,
   pulsops,

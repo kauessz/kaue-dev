@@ -11,12 +11,13 @@ export interface ProjectCardProps {
   url?: string
   status: ProjectStatus
   screenshotSrc?: string
+  ctaLabel?: string
 }
 
-const statusLabel: Record<ProjectStatus, string> = {
+export const statusLabel: Record<ProjectStatus, string> = {
   live: 'Live',
   mvp: 'MVP',
-  portfolio: 'Portfolio',
+  portfolio: 'Demo',
 }
 
 export default function ProjectCard({
@@ -27,14 +28,26 @@ export default function ProjectCard({
   stack,
   url,
   status,
+  screenshotSrc,
+  ctaLabel = 'view case →',
 }: ProjectCardProps) {
   return (
     <Link href={`/work/${slug}`} className="project-card">
-      {url && (
-        <span className="external-link-icon" aria-hidden="true">
-          ↗
-        </span>
-      )}
+      <div className="project-card-thumb">
+        {screenshotSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={screenshotSrc} alt={`${title} screenshot`} loading="lazy" />
+        ) : (
+          <span className="project-card-thumb-fallback" aria-hidden="true">
+            {title}
+          </span>
+        )}
+        {url && (
+          <span className="external-link-icon" aria-label="Live product">
+            live ↗
+          </span>
+        )}
+      </div>
 
       <div>
         <div className="project-card-type">{type}</div>
@@ -58,7 +71,7 @@ export default function ProjectCard({
         <span
           style={{ fontSize: '0.8rem', color: 'var(--color-muted)', fontFamily: 'var(--font-mono)' }}
         >
-          view case →
+          {ctaLabel}
         </span>
       </div>
     </Link>
