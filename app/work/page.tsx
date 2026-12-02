@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     'Full-stack portfolio: SaaS products from zero to production. Real projects, real users, real decisions.',
   openGraph: {
     title: 'Work — Kauê Lima · Full Stack Developer',
-    description: 'Six SaaS projects with full-stack ownership — from architecture to deploy.',
+    description: 'Seven projects with full-stack ownership — from architecture to deploy.',
   },
 }
 
@@ -81,8 +81,7 @@ export default function WorkPage() {
                 lineHeight: 1.7,
               }}
             >
-              Six SaaS projects with full-stack ownership — from database schema design to production deploy.
-              Each one solving a real problem for real users.
+              Seven projects with full-stack ownership — from a tracking system used daily by a logistics operation to SaaS products in production.
             </p>
           </div>
         </section>
@@ -120,9 +119,9 @@ export default function WorkPage() {
               <div>
                 <div className="about-name">Kauê Lima</div>
                 <p className="about-bio">
-                  Full-stack engineer with 15+ years in maritime and rail logistics, most recently at Mercosul Line (CMA CGM Group).
+                  Full-stack developer with 15+ years in multimodal logistics — coastal shipping, ports, rail and road — most recently at Mercosul Line (CMA CGM Group). Jr Software Engineer at Techspurt.
                   I ship full-stack products solo — from database schema to production deploy.
-                  Currently open to remote roles in Europe and North America.
+                  Open to remote roles and relocation.
                 </p>
               </div>
 
