@@ -31,7 +31,7 @@
     "now_desc": "Aplicações web e APIs REST full stack com Java, Spring Boot, React e Next.js — enquanto mantenho meus próprios SaaS, alguns rodando com clientes reais.",
     "mercosul_when": "2022 – hoje",
     "mercosul_title": "Mercosul Line · Grupo CMA CGM",
-    "mercosul_desc": "Atendimento a 50+ clientes de cabotagem nos principais portos do Brasil. Criei o LogiTrack, sistema de rastreamento adotado pela operação, que reduziu o retrabalho em ~30%."
+    "mercosul_desc": "Atendimento a 50+ clientes de cabotagem nos principais portos do Brasil. Criei a plataforma de rastreamento do time: a v1 reduziu o retrabalho em ~30%, a v2 une 9 fontes de dados numa base só."
   },
   "paths": {
     "recruiters_eyebrow": "Para recrutadores",

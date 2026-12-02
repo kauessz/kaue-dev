@@ -10,7 +10,7 @@ import { useLocale } from '../lib/i18n'
 
 const CORE_STACK = ['Java 21', 'Spring Boot', 'TypeScript', 'Next.js', 'PostgreSQL', 'Docker']
 
-const FEATURED_SLUGS = ['logitrack', 'freightflow', 'jersey-control']
+const FEATURED_SLUGS = ['tracking', 'freightflow', 'jersey-control']
 
 const featured = FEATURED_SLUGS.map((slug) => getProjectData(slug)).filter(
   (p): p is ProjectData => Boolean(p),

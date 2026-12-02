@@ -31,7 +31,7 @@
     "now_desc": "Full-stack web apps and REST APIs with Java, Spring Boot, React and Next.js — while shipping my own SaaS products, some running with real clients.",
     "mercosul_when": "2022 – now",
     "mercosul_title": "Mercosul Line · CMA CGM Group",
-    "mercosul_desc": "Customer service for 50+ shipping clients across Brazil's main ports. Built LogiTrack, a tracking system the operation adopted, cutting rework by ~30%."
+    "mercosul_desc": "Customer service for 50+ shipping clients across Brazil's main ports. Built the team's cargo tracking platform: v1 cut rework by ~30%, v2 now merges 9 data sources into one base."
   },
   "paths": {
     "recruiters_eyebrow": "For recruiters",
