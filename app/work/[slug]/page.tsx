@@ -24,7 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${project.title} — Kauê Lima`,
       description: project.tagline,
-      images: project.screenshots[0] ? [project.screenshots[0]] : [],
+      images: project.screenshots[0] ? [project.screenshots[0]] : ['/og.png'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} — Kauê Lima`,
+      description: project.tagline,
+      images: project.screenshots[0] ? [project.screenshots[0]] : ['/og.png'],
     },
   }
 }
@@ -32,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const statusLabel: Record<string, string> = {
   live: 'Live',
   mvp: 'MVP',
-  portfolio: 'Portfolio project',
+  portfolio: 'Demo project',
 }
 
 export default async function CaseStudyPage({ params }: Props) {

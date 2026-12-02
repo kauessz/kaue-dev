@@ -1,10 +1,44 @@
 {
   "hero": {
-    "greeting": "Olá, sou Kauê.",
-    "title": "Desenvolvedor Full Stack",
-    "subtitle": "Construo produtos SaaS do zero à produção — backend, frontend e tudo no meio.",
-    "cta_work": "Ver meu trabalho",
-    "cta_products": "Meus produtos"
+    "greeting": "Olá, sou o Kauê.",
+    "title_line1": "Do porto",
+    "title_line2": "à produção",
+    "subtitle": "Engenheiro full stack (Java · Spring Boot · Next.js · TypeScript) com mais de 15 anos dentro da logística marítima e ferroviária no Grupo CMA CGM. Construo o software que equipes de operação realmente precisam — e coloco em produção.",
+    "cta_work": "Ver case studies",
+    "cta_cv": "Baixar CV",
+    "stat_years": "anos em operações logísticas",
+    "stat_projects": "projetos SaaS feitos de ponta a ponta",
+    "stat_remote": "aberto a vagas remotas · Europa e América do Norte"
+  },
+  "featured": {
+    "eyebrow": "Destaques",
+    "title": "Feito para operações reais",
+    "subtitle": "Cada case study mostra o problema, as decisões de arquitetura e as partes difíceis.",
+    "all": "Todos os projetos",
+    "view": "ver case →"
+  },
+  "background": {
+    "eyebrow": "Trajetória",
+    "title": "Primeiro logística. Depois código. Agora os dois.",
+    "logistics_when": "15+ anos",
+    "logistics_title": "Logística marítima e ferroviária",
+    "logistics_desc": "Operações multimodais, mais recentemente na Mercosul Line (Grupo CMA CGM). Conheço o frete por dentro — as planilhas, as cadeias de e-mail, os casos de exceção que ninguém documenta.",
+    "degree_when": "Graduação",
+    "degree_title": "Análise e Desenvolvimento de Sistemas",
+    "degree_desc": "Base formal em computação somada a anos de Java e JavaScript aprendidos na prática.",
+    "now_when": "Hoje",
+    "now_title": "Construindo SaaS de ponta a ponta",
+    "now_desc": "APIs em Spring Boot, frontends em Next.js, PostgreSQL, CI/CD e deploy — sozinho, do modelo de dados à produção, alguns rodando com clientes reais."
+  },
+  "paths": {
+    "recruiters_eyebrow": "Para recrutadores",
+    "recruiters_title": "Portfólio técnico e case studies",
+    "recruiters_desc": "Decisões de arquitetura, trade-offs e código real. Seis projetos SaaS com responsabilidade full stack.",
+    "recruiters_cta": "Ver portfólio →",
+    "clients_eyebrow": "Para clientes",
+    "clients_title": "Produtos SaaS e serviços",
+    "clients_desc": "Produtos prontos para operação, logística, educação e automação. Contato direto, sem processo de venda demorado.",
+    "clients_cta": "Ver produtos →"
   },
   "nav": {
     "work": "Portfólio",

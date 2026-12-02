@@ -21,18 +21,41 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400'],
 })
 
+const SITE_URL = 'https://kaue-dev-sigma.vercel.app'
+const SITE_TITLE = 'Kauê Lima · Full-Stack Engineer (Java · Next.js) · Logistics'
+const SITE_DESCRIPTION =
+  'Full-stack engineer with 15+ years in maritime and rail logistics (CMA CGM Group). Java, Spring Boot, Next.js and TypeScript. Open to remote roles in Europe and North America.'
+
 export const metadata: Metadata = {
-  title: 'Kauê Lima · Full Stack Developer',
-  description:
-    'Full Stack Developer building SaaS products from zero to production. Open to remote roles in Europe and North America.',
-  keywords: ['full stack developer', 'SaaS', 'Next.js', 'Java', 'Spring Boot', 'remote'],
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  keywords: [
+    'full stack engineer',
+    'logistics software',
+    'LogTech',
+    'maritime',
+    'Java',
+    'Spring Boot',
+    'Next.js',
+    'TypeScript',
+    'remote',
+  ],
   authors: [{ name: 'Kauê Lima' }],
   openGraph: {
-    title: 'Kauê Lima · Full Stack Developer',
-    description:
-      'Full Stack Developer building SaaS products from zero to production.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: 'Kauê Lima',
     type: 'website',
     locale: 'en_US',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Kauê Lima — From the port to production' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/og.png'],
   },
 }
 

@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import Footer from '../../components/Footer'
-import LightboxGallery from '../../components/LightboxGallery'
-import Nav from '../../components/Nav'
-import SectionHeader from '../../components/SectionHeader'
-import WhatsAppIcon from '../../components/WhatsAppIcon'
+import Footer from '../../../components/Footer'
+import LightboxGallery from '../../../components/LightboxGallery'
+import Nav from '../../../components/Nav'
+import SectionHeader from '../../../components/SectionHeader'
+import WhatsAppIcon from '../../../components/WhatsAppIcon'
 
 const PHONE = '5513988026188'
 
