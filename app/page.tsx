@@ -10,7 +10,7 @@ import { useLocale } from '../lib/i18n'
 
 const CORE_STACK = ['Java 21', 'Spring Boot', 'TypeScript', 'Next.js', 'PostgreSQL', 'Docker']
 
-const FEATURED_SLUGS = ['freightflow', 'jersey-control', 'racquet-arena']
+const FEATURED_SLUGS = ['logitrack', 'freightflow', 'jersey-control']
 
 const featured = FEATURED_SLUGS.map((slug) => getProjectData(slug)).filter(
   (p): p is ProjectData => Boolean(p),
@@ -29,23 +29,12 @@ export default function Home() {
     { value: 'UTC−3', label: t('hero.stat_remote') },
   ]
 
-  const timeline = [
-    {
-      when: t('background.logistics_when'),
-      title: t('background.logistics_title'),
-      desc: t('background.logistics_desc'),
-    },
-    {
-      when: t('background.degree_when'),
-      title: t('background.degree_title'),
-      desc: t('background.degree_desc'),
-    },
-    {
-      when: t('background.now_when'),
-      title: t('background.now_title'),
-      desc: t('background.now_desc'),
-    },
-  ]
+  const timeline = (['logistics', 'mercosul', 'degree', 'now'] as const).map((key) => ({
+    key,
+    when: t(`background.${key}_when`),
+    title: t(`background.${key}_title`),
+    desc: t(`background.${key}_desc`),
+  }))
 
   return (
     <div className="page-shell">
@@ -152,7 +141,7 @@ export default function Home() {
 
             <ol className="timeline">
               {timeline.map((item, i) => (
-                <li key={item.title}>
+                <li key={item.key}>
                   <Reveal delay={i * 0.08} className="timeline-item">
                     <span className="timeline-when">{item.when}</span>
                     <h3 className="timeline-title">{item.title}</h3>

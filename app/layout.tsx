@@ -22,9 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 const SITE_URL = 'https://kaue-dev-sigma.vercel.app'
-const SITE_TITLE = 'Kauê Lima · Full-Stack Engineer (Java · Next.js) · Logistics'
+const SITE_TITLE = 'Kauê Lima · Full-Stack Developer (Java · Next.js) · Logistics'
 const SITE_DESCRIPTION =
-  'Full-stack engineer with 15+ years in maritime and rail logistics (CMA CGM Group). Java, Spring Boot, Next.js and TypeScript. Open to remote roles in Europe and North America.'
+  'Full-stack developer with 15+ years in multimodal logistics — coastal shipping, ports, rail and road — most recently at Mercosul Line (CMA CGM Group). Java, Spring Boot, Next.js and TypeScript. Open to remote roles and relocation.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
